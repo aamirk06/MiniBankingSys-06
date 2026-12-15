@@ -10,16 +10,15 @@ A simple banking system that allows:
 """
 
 
-# -------------------------------------------------
+
 # Simulated Database
-# -------------------------------------------------
+
 
 accounts = []
 
 
-# -------------------------------------------------
+
 # Helper Function: Find Account
-# -------------------------------------------------
 
 def find_account(name: str):
     """
@@ -38,9 +37,9 @@ def find_account(name: str):
     return None
 
 
-# -------------------------------------------------
+
 # Create Account
-# -------------------------------------------------
+
 
 def create_account(name: str, initial_balance: float):
     """
@@ -72,9 +71,9 @@ def create_account(name: str, initial_balance: float):
     return account
 
 
-# -------------------------------------------------
+
 # Deposit
-# -------------------------------------------------
+
 
 def deposit(name: str, amount: float):
     """
@@ -108,9 +107,9 @@ def deposit(name: str, amount: float):
     return account["balance"]
 
 
-# -------------------------------------------------
+
 # Withdraw
-# -------------------------------------------------
+
 
 def withdraw(name: str, amount: float):
     """
@@ -147,9 +146,9 @@ def withdraw(name: str, amount: float):
     return account["balance"]
 
 
-# -------------------------------------------------
+
 # Show Account Summary
-# -------------------------------------------------
+
 
 def show_account(name: str):
     """
@@ -175,14 +174,13 @@ def show_account(name: str):
             print(f"- {transaction['type']} : ${transaction['amount']}")
 
 
-# -------------------------------------------------
+
 # Testing Section
-# -------------------------------------------------
 
 
-# -------------------------------------------------
+
+
 # User Input Section
-# -------------------------------------------------
 
 def run_banking_system():
 
