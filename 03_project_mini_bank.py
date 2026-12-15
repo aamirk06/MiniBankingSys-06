@@ -179,17 +179,64 @@ def show_account(name: str):
 # Testing Section
 # -------------------------------------------------
 
-def run_tests():
+
+# -------------------------------------------------
+# User Input Section
+# -------------------------------------------------
+
+def run_banking_system():
+
+    print("===== MINI BANKING SYSTEM =====")
+
+    name = input("Enter account holder name: ").strip()
+
+    if not name:
+        print("Account holder name cannot be empty.")
+        return
+
     try:
-        create_account("Baraa", 1000)
-        deposit("Baraa", 200)
-        withdraw("Baraa", 150)
-        withdraw("Baraa", 2000)  # Overdraft test
+        balance = float(input("Enter initial balance: "))
+
+        create_account(name, balance)
+
+        print("\nAccount created successfully!")
+
+        while True:
+            print("\n1. Deposit")
+            print("2. Withdraw")
+            print("3. Account Summary")
+            print("4. Exit")
+
+            choice = input("Enter your choice: ")
+
+            try:
+                if choice == "1":
+                    amount = float(input("Enter deposit amount: "))
+                    new_balance = deposit(name, amount)
+                    print("Deposit successful!")
+                    print("Updated Balance:", new_balance)
+
+                elif choice == "2":
+                    amount = float(input("Enter withdrawal amount: "))
+                    new_balance = withdraw(name, amount)
+                    print("Withdrawal successful!")
+                    print("Updated Balance:", new_balance)
+
+                elif choice == "3":
+                    show_account(name)
+
+                elif choice == "4":
+                    print("Thank you for using our banking system!")
+                    break
+
+                else:
+                    print("Invalid choice. Try again.")
+
+            except ValueError as error:
+                print("Error:", error)
 
     except ValueError as error:
         print("Error:", error)
 
-    show_account("Baraa")
 
-
-run_tests()
+run_banking_system()
