@@ -239,4 +239,5 @@ def run_banking_system():
         print("Error:", error)
 
 
-run_banking_system()
+if __name__ == "__main__":
+    run_banking_system()
